@@ -1,6 +1,6 @@
 {
   "name": "jsonresume-theme-geister",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Geister, a two-column JSON Resume theme with Geist typography, light and dark modes, and A4 print styles.",
   "keywords": ["jsonresume", "jsonresume-theme", "resume", "geist"],
   "repository": {
@@ -8,13 +8,16 @@
     "url": "git+https://github.com/ricardocasares/jsonresume-theme-geister.git"
   },
   "scripts": {
+    "build": "node build.js",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
     "test": "node --test"
   },
   "main": "index.js",
   "type": "commonjs",
   "files": [
     "index.js",
-    "style.css",
+    "styles.js",
     "OFL.txt",
     "lucide-license.txt"
   ]

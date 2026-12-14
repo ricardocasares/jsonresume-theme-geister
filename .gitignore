@@ -1,4 +1,5 @@
 node_modules/
+/styles.js
 .DS_Store
 .env
 .env.*

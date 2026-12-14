@@ -22,7 +22,7 @@ Set `basics.image` to an HTTP(S) URL or a base64 image data URI for an optional 
 
 ## Local development
 
-Use Node.js 24 or later. The theme has no runtime dependencies. Run `npm test` to test rendering and check the contents of the npm archive.
+Use Node.js 24 or later. The theme has no runtime dependencies. Run `npm test` to build the styles, test rendering and check the contents of the npm archive. After editing `style.css` or the license notices, run `npm run build` to refresh `styles.js`. The published package includes this module so the renderer does not need filesystem access.
 
 For a local preview, place your own `resume.json` beside `package.json` in the repository root. Git ignores this personal file. With `resume-cli` installed, run
 
@@ -34,21 +34,6 @@ resume serve --theme .
 ## Publishing to npm
 
 [GitHub Actions](https://github.com/ricardocasares/jsonresume-theme-geister/actions/workflows/publish.yml) runs tests and a publish dry run on pull requests and pushes to `main`.
-
-### One-time setup
-
-[npm requires the package to exist](https://docs.npmjs.com/cli/v11/commands/npm-trust/) before a maintainer can configure trusted publishing. For the first release only, sign in to npm with two-factor authentication and use npm 11.15 or later. From a clean checkout of the tested commit, run
-
-```sh
-npm test
-npm publish --dry-run --access public --ignore-scripts
-npm publish --access public --ignore-scripts
-npm trust github jsonresume-theme-geister --repo ricardocasares/jsonresume-theme-geister --file publish.yml --allow-publish
-```
-
-The first publish makes version `1.0.0` public. Skip the GitHub release for that version to avoid publishing it twice.
-
-### Subsequent releases
 
 1. Bump `version` in `package.json`, merge the change into `main` and wait for the checks to pass.
 2. [Publish a GitHub release](https://github.com/ricardocasares/jsonresume-theme-geister/releases/new) for that commit. Use the exact version prefixed with `v`, for example `v1.0.1`.

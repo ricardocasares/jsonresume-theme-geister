@@ -49,4 +49,5 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: npm run build
       - run: npm publish --access public --ignore-scripts

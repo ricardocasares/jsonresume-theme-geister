@@ -1,11 +1,4 @@
-const { readFileSync } = require('node:fs')
-const { join } = require('node:path')
-
-// Load static assets once, keeping render() synchronous and independent of the network.
-const licenses = ['OFL.txt', 'lucide-license.txt']
-  .map(file => readFileSync(join(__dirname, file), 'utf8'))
-  .join('\n')
-const css = readFileSync(join(__dirname, 'style.css'), 'utf8')
+const styles = require('./styles.js')
 const countries = new Intl.DisplayNames('en', { type: 'region' })
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 
@@ -147,8 +140,9 @@ function section(heading, items, item) {
 }
 
 function role(entry) {
-  const title = entry.position || entry.name
-  const company = entry.position ? link(entry.url, entry.name) : ''
+  const name = entry.name || entry.organization
+  const title = entry.position || name
+  const company = entry.position ? link(entry.url, name) : ''
   const subtitle = compact([company, escape(location(entry.location)), escape(entry.entity)])
   const summary = entry.summary || entry.description
   return `<div class="role">
@@ -204,8 +198,7 @@ function render(resume = {}) {
   <title>${escape(b.name || 'Résumé')}</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <style>
-/* ${licenses} */
-${css}</style>
+${styles}</style>
 </head>
 <body>
   ${header(b)}
