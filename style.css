@@ -133,6 +133,7 @@ article { break-inside: avoid; }
 article + article { margin-top: 1.4rem; }
 .experience article + article { margin-top: 2rem; }
 .role, .language { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; }
+.language strong { flex-shrink: 0; max-width: 50%; }
 .role { flex-wrap: wrap; row-gap: .1em; }
 .role h3 { font-size: 1.25rem; }
 .date { font-size: .8rem; color: var(--muted); white-space: nowrap; }
@@ -168,6 +169,7 @@ aside article:has(.language) + article { margin-top: .5em; }
   margin: 11mm;
   @bottom-right {
     content: counter(page) " / " counter(pages);
+    padding-bottom: 2mm;
     color: #666;
     font: 8pt "Geist Mono", monospace;
   }
