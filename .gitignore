@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+.npmrc
+*.tgz
+npm-debug.log*
+
+# Personal résumé, local assets and generated previews
+/resume.json
+/public/
+/output/
+*.html
+*.pdf
